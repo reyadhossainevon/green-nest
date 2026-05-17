@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Hydration Balance",
+    "description": "Most indoor plants prefer the 'soak and dry' method. Water when the top inch of soil is dry.",
+    "optimizationRate": 85,
+    "color": "emerald",
+    "icon": "💧"
+  },
+  {
+    "id": 2,
+    "title": "Light Requirements",
+    "description": "Understand 'Indirect Bright Light'. It's like the shade under a tree on a sunny day.",
+    "optimizationRate": 92,
+    "color": "amber",
+    "icon": "☀️"
+  },
+  {
+    "id": 3,
+    "title": "Temperature Control",
+    "description": "Avoid placing plants near drafts or radiators. Stable temperatures promote better growth.",
+    "optimizationRate": 78,
+    "color": "rose",
+    "icon": "🌡️"
+  },
+  {
+    "id": 4,
+    "title": "Soil Nutrition",
+    "description": "Repot with fresh organic mix every 12-18 months to replenish essential minerals.",
+    "optimizationRate": 64,
+    "color": "orange",
+    "icon": "🌱"
+  },
+  {
+    "id": 5,
+    "title": "Humidity Levels",
+    "description": "Tropical plants love moisture. Use a pebble tray or humidifier to keep air from drying out.",
+    "optimizationRate": 88,
+    "color": "cyan",
+    "icon": "☁️"
+  },
+  {
+    "id": 6,
+    "title": "Pruning Habits",
+    "description": "Remove yellowing leaves to redirect energy to new growth and keep pests away.",
+    "optimizationRate": 70,
+    "color": "lime",
+    "icon": "✂️"
+  }
+]
