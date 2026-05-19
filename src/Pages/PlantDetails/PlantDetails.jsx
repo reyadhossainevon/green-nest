@@ -2,19 +2,15 @@ import React from 'react';
 import { useLoaderData, useParams, Link } from 'react-router';
 
 const PlantDetails = () => {
-    // 1. Get the plantId parameter from the URL path (/plant-details/:plantId)
     const { plantId } = useParams();
-    
-    // 2. Access the array of plants loaded by your router configuration
+
     const allPlants = useLoaderData();
 
-    // 3. Robust Type-Safe Matching: Converts both IDs to strings to make sure they match perfectly
     const plant = allPlants?.find(p => {
         const currentId = p.plantId || p.id;
         return String(currentId) === String(plantId);
     });
 
-    // Friendly UI fallback page if the plant matching fails or data hasn't fully loaded
     if (!plant) {
         return (
             <div className="text-center py-24 bg-stone-50 min-h-screen flex flex-col items-center justify-center gap-4">
@@ -31,36 +27,31 @@ const PlantDetails = () => {
         );
     }
 
-    // Destructure properties from our matched plant object with fallback defaults to prevent rendering crashes
-    const { 
-        plantName = "Unknown Plant", 
-        category = "Indoor", 
-        price = "0", 
-        rating = 4.8, 
-        availableStock = 0, 
-        careLevel = "Easy", 
-        description = "No description available.", 
-        image, 
-        providerName = "GreenNest Supplier" 
+    const {
+        plantName = "Unknown Plant",
+        category = "Indoor",
+        price = "0",
+        rating = 4.8,
+        availableStock = 0,
+        careLevel = "Easy",
+        description = "No description available.",
+        image,
+        providerName = "GreenNest Supplier"
     } = plant;
 
     return (
         <div className="bg-stone-50/50 min-h-screen py-10 px-4 sm:px-6 lg:px-8">
             <div className="max-w-6xl mx-auto">
-                
-                {/* Back Navigation Link */}
+
                 <div className="mb-6">
                     <Link to="/plants" className="inline-flex items-center gap-2 text-stone-600 hover:text-stone-900 font-medium text-sm transition-colors">
                         <span>←</span> Back to Catalog
                     </Link>
                 </div>
 
-                {/* Main Split Layout Panel */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    
-                    {/* LEFT CONTAINER: Image Display & Dynamic Rating Badge */}
+
                     <div className="lg:col-span-5 relative w-full bg-white rounded-[2rem] p-6 shadow-xs border border-stone-100 flex justify-center items-center">
-                        {/* Dynamic Rating Badge Layer */}
                         <div className="absolute top-8 right-8 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl flex flex-col items-center shadow-xs border border-stone-100 z-10">
                             <span className="text-amber-500 font-bold text-lg leading-none">
                                 ★ {typeof rating === 'number' ? rating.toFixed(1) : rating}
@@ -68,13 +59,12 @@ const PlantDetails = () => {
                             <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider mt-0.5">Top Rated</span>
                         </div>
 
-                        {/* Plant Media Frame */}
                         <div className="w-full aspect-square max-h-[420px] rounded-2xl overflow-hidden bg-stone-50 flex items-center justify-center">
                             {image ? (
-                                <img 
-                                    src={image} 
-                                    alt={plantName} 
-                                    className="w-full h-full object-cover mix-blend-multiply" 
+                                <img
+                                    src={image}
+                                    alt={plantName}
+                                    className="w-full h-full object-cover mix-blend-multiply"
                                 />
                             ) : (
                                 <div className="text-stone-300 text-xs">No Image Available</div>
@@ -82,10 +72,8 @@ const PlantDetails = () => {
                         </div>
                     </div>
 
-                    {/* RIGHT CONTAINER: Details and Interactive Consultation Form */}
                     <div className="lg:col-span-7 flex flex-col gap-6">
-                        
-                        {/* Categorization Badges and Core Identity */}
+
                         <div>
                             <div className="flex flex-wrap items-center gap-2 mb-3">
                                 <span className="bg-emerald-50 text-emerald-700 font-bold text-xs tracking-wider uppercase px-3 py-1 rounded-full border border-emerald-100">
@@ -95,17 +83,16 @@ const PlantDetails = () => {
                                     STOCK: {availableStock}
                                 </span>
                             </div>
-                            
+
                             <h1 className="text-4xl sm:text-5xl font-sans font-black text-stone-900 tracking-tight">
                                 {plantName}
                             </h1>
-                            
+
                             <p className="text-3xl font-black text-emerald-600 mt-3">
                                 ${price}
                             </p>
                         </div>
 
-                        {/* Plant Dynamic Description Card */}
                         <div className="flex items-start gap-4 bg-stone-50/80 rounded-2xl p-4 border border-stone-100">
                             <div className="text-stone-400 mt-0.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
@@ -120,7 +107,6 @@ const PlantDetails = () => {
                             </div>
                         </div>
 
-                        {/* Structural Specification Badges Grid */}
                         <div className="grid grid-cols-2 gap-4 bg-white border border-stone-100 rounded-2xl p-5 shadow-xs">
                             <div>
                                 <span className="text-xs text-stone-400 block font-bold uppercase tracking-wider mb-0.5">Care Level</span>
@@ -132,7 +118,6 @@ const PlantDetails = () => {
                             </div>
                         </div>
 
-                        {/* Consultation Booking Area */}
                         <div className="mt-4 border-t border-stone-200/60 pt-6">
                             <h3 className="text-xl font-bold text-stone-900 mb-1">
                                 Book Expert Consultation
@@ -143,8 +128,7 @@ const PlantDetails = () => {
 
                             <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    
-                                    {/* User Name Form Input */}
+
                                     <div className="form-control w-full">
                                         <label className="label py-1">
                                             <span className="label-text font-bold text-[11px] uppercase tracking-wider text-stone-500">Your Name</span>
@@ -157,7 +141,6 @@ const PlantDetails = () => {
                                         </div>
                                     </div>
 
-                                    {/* User Email Form Input */}
                                     <div className="form-control w-full">
                                         <label className="label py-1">
                                             <span className="label-text font-bold text-[11px] uppercase tracking-wider text-stone-500">Your Email</span>
@@ -173,7 +156,6 @@ const PlantDetails = () => {
 
                                 </div>
 
-                                {/* Form Action Buttons */}
                                 <button type="submit" className="w-full btn bg-stone-900 hover:bg-stone-800 text-white font-bold rounded-xl py-4 h-auto min-h-0 border-none transition-transform active:scale-99 flex items-center justify-center gap-2 shadow-xs mt-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
